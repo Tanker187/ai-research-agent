@@ -23,19 +23,19 @@ Deploy this template to Vercel with one click. The Vercel Marketplace will autom
 ## Tech Stack
 
 ### Frontend
-- **Framework**: Next.js 15 with React 19 and TypeScript
+- **Framework**: Next.js 16 with React 19 and TypeScript
 - **Styling**: Tailwind CSS 4
 - **Markdown**: ReactMarkdown for rendering summaries
 
 ### Backend
-- **AI Model**: Claude Sonnet via Vercel AI Gateway
+- **AI Model**: Claude Sonnet via the Anthropic AI SDK
 - **Browser Automation**: [Stagehand](https://stagehand.dev) + [Browserbase](https://browserbase.com)
 - **Streaming**: Server-Sent Events (SSE)
 - **Runtime**: Next.js API Routes with 300s max duration
 
 ### Infrastructure
 - **Browser Infrastructure**: Browserbase cloud browsers
-- **AI Gateway**: Vercel AI Gateway
+- **AI**: Anthropic
 - **Deployment**: Vercel
 
 ## Prerequisites
@@ -43,7 +43,7 @@ Deploy this template to Vercel with one click. The Vercel Marketplace will autom
 - Node.js 18.x or later
 - npm, yarn, pnpm, or bun
 - [Browserbase](https://browserbase.com) account and API key
-- [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) API key
+- Anthropic API key
 
 ## Getting Started
 
@@ -73,7 +73,7 @@ Edit `.env.local` with your API keys:
 ```env
 # Vercel AI Gateway API Key
 # Get yours at: https://vercel.com/docs/ai-gateway
-AI_GATEWAY_API_KEY=your_ai_gateway_key
+ANTHROPIC_API_KEY=your_anthropic_key
 
 # Browserbase (for cloud browser sessions)
 # Get yours at: https://browserbase.com
@@ -98,6 +98,7 @@ Navigate to [http://localhost:3000](http://localhost:3000)
 | `AI_GATEWAY_API_KEY` | Vercel AI Gateway API key for Claude access | Yes |
 | `BROWSERBASE_API_KEY` | Your Browserbase API key | Yes |
 | `BROWSERBASE_PROJECT_ID` | Your Browserbase project ID | Yes |
+| `STAGEHAND_MODEL` | Optional Stagehand model override | No |
 
 ## Usage
 
@@ -160,3 +161,8 @@ MIT
 - [Stagehand](https://stagehand.dev) - AI-powered browser automation
 - [Vercel](https://vercel.com) - Hosting and AI Gateway
 - [Anthropic](https://anthropic.com) - Claude AI model
+
+
+## Current package baseline
+
+The project is maintained against the current Stagehand and Browserbase Node SDK releases used by this repository. Stagehand and Browserbase credentials are server-side only; do not expose them through `NEXT_PUBLIC_*` variables.
