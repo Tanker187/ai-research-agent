@@ -75,7 +75,7 @@ async function getLiveViewUrl(sessionId: string): Promise<string> {
 async function createStagehandSession(source: string): Promise<StagehandSession> {
   const stagehand = new Stagehand({
     env: "BROWSERBASE",
-    model: "anthropic/claude-sonnet-4-5-20250929",
+    model: process.env.STAGEHAND_MODEL || "anthropic/claude-sonnet-4-5-20250929",
     logger: console.log,
     disablePino: true,
   });
@@ -396,18 +396,20 @@ async function researchGoogleNews(
  * @returns SSE stream with events: status, liveViews, findings, complete, error
  */
 export async function POST(req: Request) {
-  const { query } = await req.json();
+  const body = await req.json().catch(() => null);
+  const query = body?.query;
 
-  if (!query || typeof query !== "string") {
+  if (!query || typeof query !== "string" || query.trim().length === 0) {
     return Response.json({ error: "Query is required" }, { status: 400 });
   }
 
   const apiKey = process.env.BROWSERBASE_API_KEY;
+  const stagehandModel = process.env.STAGEHAND_MODEL || "anthropic/claude-sonnet-4-5-20250929";
   const projectId = process.env.BROWSERBASE_PROJECT_ID;
 
-  if (!apiKey || !projectId) {
+  if (!apiKey || !projectId || !process.env.ANTHROPIC_API_KEY) {
     return Response.json(
-      { error: "Browserbase credentials not configured" },
+      { error: "Browserbase or Anthropic credentials are not configured" },
       { status: 500 }
     );
   }
