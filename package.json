@@ -26,11 +26,11 @@
     "@browserbasehq/sdk": "^2.20.0",
     "@browserbasehq/stagehand": "^4.1.0",
     "ai": "^6.0.78",
-    "next": "16.1.6",
+    "next": "16.4.5",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "react-markdown": "^10.1.0",
-    "zod": "^4.3.6"
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.18",
@@ -38,8 +38,47 @@
     "@types/react": "^19.2.13",
     "@types/react-dom": "^19.2.3",
     "eslint": "^10.0.0",
-    "eslint-config-next": "16.1.6",
+    "eslint-config-next": "16.4.5",
     "tailwindcss": "^4.1.18",
     "typescript": "^5.9.3"
+  },
+  "pnpm": {
+    "overrides": {
+      "basic-ftp": "^6.2.4",
+      "proxy-addr": "^2.0.8",
+      "hono": "^4.13.16",
+      "brace-expansion": "^2.1.7",
+      "minimatch": "^11.0.8",
+      "protobufjs": "^7.6.6",
+      "fast-uri": "^3.1.9",
+      "postcss": "^8.5.23",
+      "picomatch": "^4.0.4",
+      "@modelcontextprotocol/sdk": "^1.32.0",
+      "nanoid": "^3.3.18",
+      "ip-address": "^10.7.4",
+      "cross-spawn": "^7.1.1",
+      "@hono/node-server": "^1.19.18",
+      "js-yaml": "^4.3.2",
+      "sharp": "^0.35.4",
+      "browserslist": "^4.28.7",
+      "langsmith": "^0.6.0",
+      "flatted": "^3.4.2",
+      "ws": "^8.23.0",
+      "body-parser": "^2.4.0",
+      "source-map-js": "^1.2.2",
+      "form-data": "^4.0.6",
+      "path-to-regexp": "^8.4.0",
+      "express-rate-limit": "^8.2.2",
+      "qs": "^6.16.0",
+      "ajv": "^8.18.0",
+      "baseline-browser-mapping": "^2.11.0",
+      "@humanfs/node": "^0.16.8",
+      "glob": "^13.0.7",
+      "fast-copy": "^4.1.0",
+      "uuid": "^11.1.1",
+      "@protobufjs/utf8": "^1.1.1",
+      "@ai-sdk/provider-utils": "^4.0.33",
+      "@babel/core": "^7.29.6"
+    }
   }
 }
